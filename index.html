@@ -1,0 +1,386 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MUMMA = THE GOAT 🐐</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;700&family=Bungee&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg: #000;
+            --main: #add8e6;
+            --text: #fff;
+            --pink: #ff69b4;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            cursor: none;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Space Grotesk', sans-serif;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        #dot {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--main);
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            mix-blend-mode: difference;
+            transition: transform .1s;
+        }
+
+        #welcome {
+            position: fixed;
+            inset: 0;
+            background: #000;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 9998;
+            transition: transform .8s cubic-bezier(.87,0,.13,1);
+        }
+
+        #welcome.hide {
+            transform: translateY(-100%);
+        }
+
+        #welcome h1 {
+            font-family: 'Bungee', cursive;
+            font-size: clamp(2rem, 10vw, 8rem);
+            color: var(--main);
+            text-align: center;
+        }
+
+        #progress-box {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 10px;
+            border: 1px solid var(--main);
+            background: rgba(0,0,0,.8);
+            color: var(--main);
+            z-index: 100;
+            font-family: 'Bungee';
+            font-size: .8rem;
+        }
+
+        section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 100px 20px;
+            position: relative;
+        }
+
+        h1, h2 {
+            font-family: 'Bungee', cursive;
+            text-transform: uppercase;
+            text-align: center;
+        }
+
+        .main-title {
+            font-size: clamp(3rem, 15vw, 10rem);
+            color: var(--main);
+            line-height: .9;
+        }
+
+        .tag {
+            margin-top: 20px;
+            padding: 10px 20px;
+            background: var(--main);
+            color: #000;
+            font-size: 1.2rem;
+            font-weight: 700;
+            transform: rotate(-1deg);
+            text-align: center;
+        }
+
+        .photo-frame {
+            width: 100%;
+            max-width: 500px;
+            background: #111;
+            border: 2px solid var(--main);
+            padding: 15px;
+            margin: 50px 0;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: .6s ease;
+        }
+
+        .photo-frame.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .photo-frame img {
+            width: 100%;
+        }
+
+        #gallery-wrap {
+            width: 100%;
+            max-width: 600px;
+        }
+
+        .photo-card {
+            width: 100%;
+            margin: 100px 0;
+            filter: grayscale(100%) blur(2px);
+            opacity: .3;
+            transform: scale(.8);
+            transition: .5s cubic-bezier(.175,.885,.32,1.275);
+        }
+
+        .photo-card.active {
+            filter: grayscale(0) blur(0);
+            opacity: 1;
+            transform: scale(1.1);
+            z-index: 5;
+        }
+
+        .photo-card img {
+            width: 100%;
+            border-radius: 8px;
+            border: 1px solid var(--main);
+            box-shadow: 0 10px 30px rgba(173,216,230,.2);
+        }
+
+        #flowerIcon {
+            font-size: 8rem;
+            transform: scale(0);
+            transition: 1s cubic-bezier(.175,.885,.32,1.275);
+        }
+
+        #flowerIcon.open {
+            transform: scale(1.5);
+        }
+
+        .pink-box {
+            border: 2px dashed var(--pink);
+            padding: 40px;
+            text-align: center;
+            margin: 100px 0;
+        }
+
+        footer {
+            padding: 50px 0;
+            text-align: center;
+            opacity: .3;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="dot"></div>
+
+    <div id="progress-box">
+        SCROLL: <span id="num">0</span>%
+    </div>
+
+    <div id="welcome" onclick="this.classList.add('hide')">
+        <h1>MUMMA : THE GOAT</h1>
+        <p style="margin-top:20px;color:#555;">
+            [ click to enter ]
+        </p>
+    </div>
+
+    <section>
+        <h1 class="main-title">
+            U DA REAL<br>
+            ART
+        </h1>
+
+        <div class="tag">
+            paani la do mumma<br>
+            ml ka padhna tha but lessgo 😍
+        </div>
+
+        <p style="margin-top:40px;color:var(--main);">
+            ↓ Scroll for awesomeness
+        </p>
+    </section>
+
+    <section>
+
+        <div class="photo-frame">
+            <img src="WhatsApp Image 2026-05-10 at 9.54.24 AM (2).jpeg">
+
+            <p style="font-family:'Bungee';color:var(--main);margin-top:15px;">
+                U DA REAL MONUMENT 😍🏰
+            </p>
+
+            <p style="opacity:.7;font-size:.9rem;">
+                THE TRUE ROYALITY WAS WITH ME ALL TIME ONG 😤
+            </p>
+        </div>
+
+        <div class="photo-frame" style="border-color:var(--pink);">
+            <img src="WhatsApp Image 2026-05-10 at 10.00.57 AM.jpeg">
+
+            <p style="font-family:'Bungee';color:var(--pink);margin-top:15px;">
+                SMILEY & THE GOAT 💖
+            </p>
+
+            <p style="opacity:.7;font-size:.9rem;">
+                The two legends in one frame. slay 💅
+            </p>
+        </div>
+
+    </section>
+
+    <section>
+        <h2 style="color:var(--main);margin-bottom:50px;">
+            MEMORIES
+        </h2>
+
+        <div id="gallery-wrap"></div>
+    </section>
+
+    <section>
+        <h2 style="margin-bottom:40px;">
+            A FLOWER FOR THE GOAT
+        </h2>
+
+        <div id="flowerIcon">🌸</div>
+
+        <p style="margin-top:40px;text-align:center;max-width:400px;">
+            Flower for the flower in our lives 😍
+        </p>
+    </section>
+
+    <section class="pink-box">
+        <h2 style="color:var(--pink);">
+            SHOUTOUT TO SMILEY
+        </h2>
+
+        <p>
+            Thanks for fighting me so that we talk to mumma a bit more 💪.
+        </p>
+    </section>
+
+    <section>
+        <h1 style="font-size:4rem;">
+            STAY<br>
+            ICONIC
+        </h1>
+
+        <div class="tag" style="background:#fff;transform:rotate(1deg);">
+            I LOVE YOU INFINITY <br>
+            AND HAPPY MOTHERS DAY MUMMA ❤️
+        </div>
+    </section>
+
+    <footer>
+        <p>
+            MUMMA DEF LOVES ME MORE SMILEY MWUAHAHAHAH<br>
+            MUMMA SUPREMACY 2026.
+        </p>
+    </footer>
+
+    <script>
+        const pics = [
+            "WhatsApp Image 2026-05-10 at 10.00.47 AM.jpeg", "WhatsApp Image 2026-05-10 at 10.00.48 AM (1).jpeg",
+            "WhatsApp Image 2026-05-10 at 10.00.48 AM.jpeg", "WhatsApp Image 2026-05-10 at 10.00.49 AM (1).jpeg",
+            "WhatsApp Image 2026-05-10 at 10.00.49 AM (2).jpeg", "WhatsApp Image 2026-05-10 at 10.00.49 AM.jpeg",
+            "WhatsApp Image 2026-05-10 at 10.00.50 AM.jpeg", "WhatsApp Image 2026-05-10 at 10.00.51 AM.jpeg",
+            "WhatsApp Image 2026-05-10 at 10.00.52 AM (1).jpeg", "WhatsApp Image 2026-05-10 at 10.00.52 AM (2).jpeg",
+            "WhatsApp Image 2026-05-10 at 10.00.52 AM.jpeg", "WhatsApp Image 2026-05-10 at 10.00.53 AM (1).jpeg",
+            "WhatsApp Image 2026-05-10 at 10.00.53 AM (2).jpeg", "WhatsApp Image 2026-05-10 at 10.00.53 AM (3).jpeg",
+            "WhatsApp Image 2026-05-10 at 10.00.53 AM.jpeg", "WhatsApp Image 2026-05-10 at 10.00.54 AM (1).jpeg",
+            "WhatsApp Image 2026-05-10 at 10.00.54 AM (2).jpeg", "WhatsApp Image 2026-05-10 at 10.00.54 AM.jpeg",
+            "WhatsApp Image 2026-05-10 at 10.00.55 AM (1).jpeg", "WhatsApp Image 2026-05-10 at 10.00.55 AM (2).jpeg",
+            "WhatsApp Image 2026-05-10 at 10.00.55 AM (3).jpeg", "WhatsApp Image 2026-05-10 at 10.00.55 AM.jpeg",
+            "WhatsApp Image 2026-05-10 at 10.00.56 AM (1).jpeg", "WhatsApp Image 2026-05-10 at 10.00.56 AM (2).jpeg",
+            "WhatsApp Image 2026-05-10 at 10.00.56 AM.jpeg", "WhatsApp Image 2026-05-10 at 10.00.57 AM (1).jpeg",
+            "WhatsApp Image 2026-05-10 at 10.00.57 AM (2).jpeg", "WhatsApp Image 2026-05-10 at 10.00.57 AM (3).jpeg",
+            "WhatsApp Image 2026-05-10 at 10.00.57 AM.jpeg", "WhatsApp Image 2026-05-10 at 9.54.24 AM (1).jpeg",
+            "WhatsApp Image 2026-05-10 at 9.54.24 AM (2).jpeg", "WhatsApp Image 2026-05-10 at 9.54.24 AM.jpeg",
+            "WhatsApp Image 2026-05-10 at 9.54.25 AM (1).jpeg", "WhatsApp Image 2026-05-10 at 9.54.25 AM (2).jpeg",
+            "WhatsApp Image 2026-05-10 at 9.54.25 AM (3).jpeg", "WhatsApp Image 2026-05-10 at 9.54.25 AM.jpeg",
+            "WhatsApp Image 2026-05-10 at 9.54.26 AM (1).jpeg", "WhatsApp Image 2026-05-10 at 9.54.26 AM (2).jpeg",
+            "WhatsApp Image 2026-05-10 at 9.54.26 AM.jpeg", "WhatsApp Image 2026-05-10 at 9.54.27 AM (1).jpeg",
+            "WhatsApp Image 2026-05-10 at 9.54.27 AM.jpeg", "WhatsApp Image 2026-05-10 at 9.57.54 AM.jpeg",
+            "WhatsApp Image 2026-05-10 at 9.57.55 AM (1).jpeg", "WhatsApp Image 2026-05-10 at 9.57.55 AM (2).jpeg",
+            "WhatsApp Image 2026-05-10 at 9.57.55 AM.jpeg", "WhatsApp Image 2026-05-10 at 9.57.56 AM (1).jpeg",
+            "WhatsApp Image 2026-05-10 at 9.57.56 AM (2).jpeg", "WhatsApp Image 2026-05-10 at 9.57.56 AM.jpeg",
+            "WhatsApp Image 2026-05-10 at 9.57.57 AM (1).jpeg", "WhatsApp Image 2026-05-10 at 9.57.57 AM.jpeg",
+            "WhatsApp Image 2026-05-10 at 9.58.17 AM (1).jpeg", "WhatsApp Image 2026-05-10 at 9.58.17 AM.jpeg"
+        ];
+
+        const gallery = document.getElementById('gallery-wrap');
+
+        pics.forEach(src => {
+            const box = document.createElement('div');
+            box.className = 'photo-card';
+            box.innerHTML = `<img src="${src}" loading="lazy">`;
+            gallery.appendChild(box);
+        });
+
+        const dot = document.getElementById('dot');
+
+        document.addEventListener('mousemove', e => {
+            dot.style.left = e.clientX + 'px';
+            dot.style.top = e.clientY + 'px';
+        });
+
+        window.addEventListener('scroll', () => {
+            const top = window.pageYOffset;
+            const total = document.documentElement.scrollHeight - window.innerHeight;
+            const value = Math.round((top / total) * 100);
+
+            document.getElementById('num').innerText = value;
+
+            const cards = document.querySelectorAll('.photo-card');
+            const mid = window.innerHeight / 2;
+
+            cards.forEach(card => {
+                const r = card.getBoundingClientRect();
+                const pos = r.top + r.height / 2;
+
+                if (Math.abs(mid - pos) < 200) {
+                    card.classList.add('active');
+                } else {
+                    card.classList.remove('active');
+                }
+            });
+
+            const flower = document.getElementById('flowerIcon');
+
+            if (flower.getBoundingClientRect().top < window.innerHeight * .75) {
+                flower.classList.add('open');
+            }
+        });
+
+        const cardObserver = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('show');
+                }
+            });
+        }, {
+            threshold: .1
+        });
+
+        document.querySelectorAll('.photo-frame').forEach(el => {
+            cardObserver.observe(el);
+        });
+    </script>
+
+</body>
+</html>
+```
